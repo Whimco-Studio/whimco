@@ -897,6 +897,41 @@ export default function ShowcaseStyles() {
         letter-spacing: 0.1em;
         color: var(--stext-dim);
       }
+      /* The owner's own link, under their header. Quiet like the pencil:
+         only the owner sees it, so it reads as information, not an ad. */
+      .showcase .pf-own-link {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: center;
+        gap: 0.4rem 0.9rem;
+        margin: 0 auto 1.5rem;
+        padding: 0 16px;
+        max-width: 40rem;
+        font-family: var(--font-mono), monospace;
+        font-size: 0.74rem;
+        letter-spacing: 0.06em;
+        color: var(--stext-dim);
+        text-align: center;
+      }
+      .showcase .pf-own-link-url {
+        color: var(--stext);
+        user-select: all;
+        overflow-wrap: anywhere;
+      }
+      .showcase .pf-own-link-copy {
+        background: none;
+        border: 1px solid var(--edge);
+        border-radius: 999px;
+        padding: 0.25rem 0.8rem;
+        cursor: pointer;
+        font: inherit;
+        letter-spacing: inherit;
+        color: var(--beam);
+      }
+      .showcase .pf-own-link-copy:hover { border-color: var(--beam); }
+      .showcase .pf-own-link-done { color: var(--stext); }
+      .showcase .pf-own-link-note { flex-basis: 100%; }
       .showcase .pf-claim-cta {
         font-family: var(--font-mono), monospace;
         font-size: 0.74rem;

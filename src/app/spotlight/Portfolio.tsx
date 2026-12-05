@@ -9,6 +9,7 @@ import RemovedDrawer from './RemovedDrawer';
 import ShowcaseStyles from './styles';
 import useLikes from './useLikes';
 import SaveCreatorButton from './SaveCreatorButton';
+import OwnerLinkShare from './OwnerLinkShare';
 import { recordArrival } from './arrival';
 import useInviteUrl from './useInviteUrl';
 import {
@@ -255,6 +256,8 @@ export default function Portfolio({
           <SaveCreatorButton handle={name} />
         ) : null}
       />
+
+      {isOwner && !draft && <OwnerLinkShare name={name} />}
 
       <section className="gallery-section" aria-label={`Creations by ${name}`}>
         {grouped ? (
