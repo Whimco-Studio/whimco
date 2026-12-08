@@ -64,7 +64,11 @@ export function recordArrival(creator: string): Arrival {
   const ours = params.get('utm_source') === 'spotlight';
   const source = ours ? (params.get('utm_content') ?? '').replace(/\D/g, '') : '';
   const tagged = (params.get('utm_campaign') ?? '').toLowerCase();
-  const campaign = ours && CAMPAIGNS.has(tagged) ? tagged : '';
+  // The bio link is short on purpose (?c=bio): it sits in a creator's
+  // profile, where a utm string would look like tracking. The server
+  // allowlists it too.
+  const bio = params.get('c')?.toLowerCase() === 'bio';
+  const campaign = ours && CAMPAIGNS.has(tagged) ? tagged : bio ? 'bio' : '';
   const previous = stored(creator);
   const host = hostOf(referrer);
   if (previous && (BOUNCE_HOSTS.has(host) || !host)) return previous;
