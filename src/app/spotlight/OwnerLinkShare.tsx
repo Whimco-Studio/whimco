@@ -13,7 +13,12 @@ import { portfolioPath } from './constants';
 
     A plain line beside the controls the owner already uses, never a
     DM, a popup or a setting. Copy rather than share for the same reasons
-    as ShareButton: one predictable outcome the label can confirm. */
+    as ShareButton: one predictable outcome the label can confirm.
+
+    The copied link carries ?c=bio. Discord sends no referrer, so a click
+    from a bio otherwise lands as a typed URL and the bio's readers can't
+    be told apart (arrival.ts). The page's canonical tag drops the query,
+    so search engines still credit the clean URL. */
 export default function OwnerLinkShare({ name }: { name: string }) {
   const [state, setState] = useState<'idle' | 'copied' | 'failed'>('idle');
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -21,12 +26,13 @@ export default function OwnerLinkShare({ name }: { name: string }) {
   useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
 
   const path = portfolioPath(name);
+  const link = `${path}?c=bio`;
 
   const copy = async () => {
     if (timer.current) clearTimeout(timer.current);
     try {
       if (!navigator.clipboard) throw new Error('no clipboard');
-      await navigator.clipboard.writeText(`${window.location.origin}${path}`);
+      await navigator.clipboard.writeText(`${window.location.origin}${link}`);
       setState('copied');
     } catch {
       setState('failed');
@@ -36,7 +42,7 @@ export default function OwnerLinkShare({ name }: { name: string }) {
 
   return (
     <aside className="pf-own-link" aria-label="Your portfolio link">
-      <span className="pf-own-link-url">whimco.com{decodeURIComponent(path)}</span>
+      <span className="pf-own-link-url">whimco.com{decodeURIComponent(link)}</span>
       <button
         type="button"
         className={`pf-own-link-copy ${state === 'copied' ? 'pf-own-link-done' : ''}`}
