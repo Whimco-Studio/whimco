@@ -390,6 +390,9 @@ export const HIDE_URL = `${SPOTLIGHT_ORIGIN}/api/showcase/hide`;
     broadcast to member servers stay where they are. */
 export const REMOVE_URL = `${SPOTLIGHT_ORIGIN}/api/showcase/remove`;
 export const REMOVED_URL = `${SPOTLIGHT_ORIGIN}/api/showcase/removed`;
+/** The owner's own numbers for the strip on their portfolio. Answers
+    {show: false} to everyone else. */
+export const STATS_URL = `${SPOTLIGHT_ORIGIN}/api/showcase/stats`;
 /** One creation by id. The gallery is paginated, so without this a link
     to a single creation has to guess a page number; this is what lets a
     permalink exist at all. */
