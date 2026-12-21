@@ -91,6 +91,9 @@ export default function OwnerStats({
   username, likes,
 }: { username: string; likes: Likes }) {
   const [stats, setStats] = useState<Stats | null>(null);
+  // Closed by default: this is the creator's page for showing their work,
+  // and a panel of numbers above it pushed the work down the screen.
+  const [open, setOpen] = useState(false);
 
   // Waits for /me, for the reason RemovedDrawer does.
   useEffect(() => {
@@ -114,12 +117,23 @@ export default function OwnerStats({
 
   return (
     <section className="os" aria-label="Your last four weeks">
-      <div className="os-top">
-        <span className="os-eyebrow">Your last {stats.weeks} weeks</span>
-        <span className="os-only">
-          {stats.preview ? 'Staff preview. The creator would see this.' : 'Only you can see this'}
+      <button
+        type="button"
+        className="os-line"
+        aria-expanded={open}
+        onClick={() => setOpen((o) => !o)}
+      >
+        <span className="os-eyebrow">
+          {stats.preview ? 'Staff preview' : 'Only you see this'}
         </span>
-      </div>
+        <span>{n(stats.servers, 'server')}</span>
+        <span>{n(stats.hearts, 'heart')}</span>
+        <span>{n(views, 'visit')}</span>
+        <span>{n(presses, 'press').replace('presss', 'presses')}</span>
+        <span className="os-more">{open ? 'Hide' : `Last ${stats.weeks} weeks`} {open ? '▴' : '▾'}</span>
+      </button>
+      {open && (
+      <div className="os-panel">
       <p className="os-say">{before}{strong && <b>{strong}</b>}{after}</p>
       <div className="os-grid">
         <Stat
@@ -154,41 +168,53 @@ export default function OwnerStats({
           ))}
         </div>
       )}
+      </div>
+      )}
       <style jsx global>{`
         .os {
-          margin: 0 0 1.5rem;
-          border: 1px solid color-mix(in srgb, var(--beam) 26%, transparent);
-          background: linear-gradient(180deg, var(--beam-dim), transparent 70%), var(--panel);
-          border-radius: 14px;
-          padding: 20px;
-          display: flex;
-          flex-direction: column;
-          gap: 18px;
+          max-width: 46rem;
+          margin: 0 auto 1.25rem;
+          padding: 0 1.5rem;
         }
-        .os-top {
+        .os-line {
           display: flex;
           flex-wrap: wrap;
-          justify-content: space-between;
-          align-items: baseline;
-          gap: 8px;
-        }
-        .os-eyebrow, .os-only, .os-k, .os-pill {
+          justify-content: center;
+          gap: 4px 14px;
+          width: 100%;
+          padding: 6px 0;
+          background: none;
+          border: 0;
+          cursor: pointer;
           font-family: var(--font-mono), monospace;
+          font-size: 11.5px;
+          color: var(--stext-dim);
         }
+        .os-line:hover .os-more, .os-line:focus-visible .os-more { color: var(--beam); }
+        .os-line:focus-visible { outline: 1px solid var(--beam); outline-offset: 2px; border-radius: 6px; }
         .os-eyebrow {
-          font-size: 11px;
-          letter-spacing: 0.1em;
+          letter-spacing: 0.08em;
           text-transform: uppercase;
           color: var(--beam);
         }
-        .os-only { font-size: 11px; color: var(--stext-dim); }
+        .os-more { color: var(--stext); }
+        .os-panel {
+          margin-top: 8px;
+          border: 1px solid var(--edge);
+          background: var(--panel);
+          border-radius: 14px;
+          padding: 18px;
+          display: flex;
+          flex-direction: column;
+          gap: 16px;
+        }
+        .os-k, .os-pill { font-family: var(--font-mono), monospace; }
         .os-say {
           font-family: var(--font-display), 'Inter', sans-serif;
           font-weight: 500;
-          font-size: 22px;
+          font-size: 18px;
           line-height: 1.25;
           margin: 0;
-          max-width: 30ch;
           text-wrap: balance;
           color: var(--stext);
         }
@@ -196,7 +222,7 @@ export default function OwnerStats({
         .os-grid {
           display: grid;
           grid-template-columns: repeat(4, minmax(0, 1fr));
-          gap: 10px;
+          gap: 8px;
         }
         @media (max-width: 760px) {
           .os-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -205,7 +231,7 @@ export default function OwnerStats({
           background: rgba(255, 255, 255, 0.04);
           border: 1px solid var(--edge);
           border-radius: 12px;
-          padding: 14px;
+          padding: 12px;
           display: flex;
           flex-direction: column;
           gap: 6px;
@@ -220,7 +246,7 @@ export default function OwnerStats({
         .os-n {
           font-family: var(--font-display), 'Inter', sans-serif;
           font-weight: 700;
-          font-size: 34px;
+          font-size: 26px;
           line-height: 1;
           font-variant-numeric: tabular-nums;
           color: var(--stext);
