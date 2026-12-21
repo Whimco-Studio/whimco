@@ -253,14 +253,18 @@ export default function Portfolio({
         // Say hello (AskIntroduction) is off for plan 715, 23 Nov-6 Dec
         // 2026: 107 Creator presses in a week led to 0 asks. The component
         // stays; put it back here before SaveCreatorButton to restore it.
-        askControl={handle && !isOwner ? (
-          <SaveCreatorButton handle={name} />
-        ) : null}
+        // OwnerStats rides in the same slot so it sits where each layout
+        // puts its controls: centred in classic, down the rail in sheet,
+        // over the hero in feature. It draws nothing for most readers.
+        askControl={(
+          <>
+            {handle && !isOwner ? <SaveCreatorButton handle={name} /> : null}
+            {!draft && <OwnerStats username={name} likes={likes} />}
+          </>
+        )}
       />
 
       {isOwner && !draft && <OwnerLinkShare name={name} />}
-
-      {!draft && <OwnerStats username={name} likes={likes} />}
 
       <section className="gallery-section" aria-label={`Creations by ${name}`}>
         {grouped ? (
