@@ -116,7 +116,7 @@ export default function OwnerStats({
   const [before, strong, after] = headline(stats);
 
   return (
-    <section className="os" aria-label="Your last four weeks">
+    <section className={`os${open ? ' open' : ''}`} aria-label="Your last four weeks">
       <button
         type="button"
         className="os-line"
@@ -171,25 +171,31 @@ export default function OwnerStats({
       </div>
       )}
       <style jsx global>{`
+        /* Inside the header, which is a flex column in every layout:
+           align-items and text-align are the layout's own, so this
+           follows them instead of choosing a side. */
         .os {
-          max-width: 46rem;
-          margin: 0 auto 1.25rem;
-          padding: 0 1.5rem;
-        }
-        .os-line {
           display: flex;
-          flex-wrap: wrap;
-          justify-content: center;
-          gap: 4px 14px;
-          width: 100%;
-          padding: 6px 0;
+          flex-direction: column;
+          align-items: inherit;
+          text-align: inherit;
+          max-width: 100%;
+        }
+        .os.open { width: 40rem; }
+        .os-line {
+          display: block;
+          margin: 0 -7px;
+          padding: 4px 0;
           background: none;
           border: 0;
           cursor: pointer;
+          text-align: inherit;
+          line-height: 1.7;
           font-family: var(--font-mono), monospace;
           font-size: 11.5px;
           color: var(--stext-dim);
         }
+        .os-line > span { display: inline-block; margin: 0 7px; }
         .os-line:hover .os-more, .os-line:focus-visible .os-more { color: var(--beam); }
         .os-line:focus-visible { outline: 1px solid var(--beam); outline-offset: 2px; border-radius: 6px; }
         .os-eyebrow {
@@ -199,14 +205,16 @@ export default function OwnerStats({
         }
         .os-more { color: var(--stext); }
         .os-panel {
+          align-self: stretch;
+          text-align: left;
           margin-top: 8px;
           border: 1px solid var(--edge);
           background: var(--panel);
           border-radius: 14px;
-          padding: 18px;
+          padding: 16px;
           display: flex;
           flex-direction: column;
-          gap: 16px;
+          gap: 14px;
         }
         .os-k, .os-pill { font-family: var(--font-mono), monospace; }
         .os-say {
@@ -221,11 +229,9 @@ export default function OwnerStats({
         .os-say b { color: var(--beam); font-weight: 700; }
         .os-grid {
           display: grid;
-          grid-template-columns: repeat(4, minmax(0, 1fr));
+          /* Folds to two columns, then one, in the sheet layout's rail. */
+          grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
           gap: 8px;
-        }
-        @media (max-width: 760px) {
-          .os-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
         .os-stat {
           background: rgba(255, 255, 255, 0.04);
