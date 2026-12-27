@@ -8,6 +8,8 @@ type Stats = {
   show: boolean;
   /** True when a member of staff is looking at somebody else's page. */
   preview: boolean;
+  /** The staff page for this creator. Present for staff only. */
+  admin?: string;
   weeks: number;
   posts: number;
   posts_ever: number;
@@ -132,6 +134,11 @@ export default function OwnerStats({
         <span>{n(presses, 'press').replace('presss', 'presses')}</span>
         <span className="os-more">{open ? 'Hide' : `Last ${stats.weeks} weeks`} {open ? '▴' : '▾'}</span>
       </button>
+      {stats.admin && (
+        <a className="os-admin" href={stats.admin} target="_blank" rel="noopener noreferrer">
+          Admin view ↗
+        </a>
+      )}
       {open && (
       <div className="os-panel">
       <p className="os-say">{before}{strong && <b>{strong}</b>}{after}</p>
@@ -196,6 +203,14 @@ export default function OwnerStats({
           color: var(--stext-dim);
         }
         .os-line > span { display: inline-block; margin: 0 7px; }
+        .os-admin {
+          padding: 2px 0 4px;
+          font-family: var(--font-mono), monospace;
+          font-size: 11.5px;
+          color: var(--beam);
+          text-decoration: none;
+        }
+        .os-admin:hover, .os-admin:focus-visible { text-decoration: underline; }
         .os-line:hover .os-more, .os-line:focus-visible .os-more { color: var(--beam); }
         .os-line:focus-visible { outline: 1px solid var(--beam); outline-offset: 2px; border-radius: 6px; }
         .os-eyebrow {
